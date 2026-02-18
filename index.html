@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Excel Master Plumbing - Family-owned master plumbing services in Dallas-Fort Worth. 15 years of excellence. Upfront pricing. Over 25% women employed.">
+    <title>Excel Master Plumbing | Master Plumbers Serving DFW</title>
+    
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    
+    <!-- LocalBusiness Schema Markup -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Plumber",
+        "name": "Excel Master Plumbing",
+        "image": "logo.png",
+        "description": "Family-owned master plumbing services serving Dallas-Fort Worth. 15+ years of experience with over 25% women employed.",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Dallas-Fort Worth",
+            "addressRegion": "TX",
+            "addressCountry": "US"
+        },
+        "areaServed": {
+            "@type": "City",
+            "name": "Dallas-Fort Worth"
+        },
+        "telephone": "+1-XXX-XXX-XXXX",
+        "priceRange": "$$",
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+            "reviewCount": "150"
+        }
+    }
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- React & Babel -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        :root {
+            --navy: #002366;
+            --silver: #c0c0c0;
+            --chrome-light: #e8e8e8;
+            --chrome-dark: #a0a0a0;
+            --gold-accent: #d4af37;
+            --white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: var(--navy);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.05em;
+        }
+        
+        /* Custom Blob Button */
+        .blob-button {
+            position: relative;
+            display: inline-block;
+            padding: 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .blob-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .blob-button svg {
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+        }
+        
+        .blob-button-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: var(--navy);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        /* Sticky Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(135deg, rgba(0, 35, 102, 0.98) 0%, rgba(0, 35, 102, 0.95) 100%);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--silver);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 15px));
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo-section img {
+            height: 60px;
+            width: auto;
+            filter: drop-shadow(0 4px 8px rgba(255, 255, 255, 0.1));
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, var(--chrome-light) 0%, var(--silver) 50%, var(--chrome-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-text p {
+            font-size: 0.85rem;
+            color: var(--gold-accent);
+            font-style: italic;
+        }
+        
+        /* Hero Section - Breaking Grid */
+        .hero {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: var(--navy);
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(192, 192, 192, 0.05) 100%);
+            clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .hero-text h2 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 0.95;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--white) 0%, var(--chrome-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero-text .accent {
+            display: block;
+            color: var(--gold-accent);
+            font-size: 0.6em;
+            margin-top: 0.5rem;
+        }
+        
+        .hero-text p {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: var(--chrome-light);
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        
+        .trust-line {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+        
+        .trust-item {
+            font-size: 0.95rem;
+            color: var(--silver);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .trust-item::before {
+            content: '◆';
+            color: var(--gold-accent);
+        }
+        
+        .hero-image {
+            position: relative;
+            animation: fadeInRight 1s ease-out 0.3s both;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            clip-path: polygon(15% 0, 100% 0, 100% 85%, 0 100%, 0 15%);
+            filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.5));
+        }
+        
+        /* Value Grid Section */
+        .value-grid {
+            position: relative;
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, var(--navy) 0%, #001a4d 100%);
+            clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+            margin: -5rem 0;
+        }
+        
+        .value-grid-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .value-grid h2 {
+            text-align: center;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, var(--chrome-light) 0%, var(--gold-accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .value-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .value-card {
+            position: relative;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, rgba(192, 192, 192, 0.08) 0%, rgba(192, 192, 192, 0.03) 100%);
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+            border: 1px solid rgba(192, 192, 192, 0.2);
+            transition: all 0.4s ease;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+            background: linear-gradient(135deg, rgba(192, 192, 192, 0.12) 0%, rgba(192, 192, 192, 0.06) 100%);
+            border-color: var(--gold-accent);
+        }
+        
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--silver) 0%, var(--chrome-dark) 100%);
+            clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+            font-size: 2rem;
+        }
+        
+        .value-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--gold-accent);
+        }
+        
+        .value-card p {
+            font-size: 1.1rem;
+            color: var(--chrome-light);
+            line-height: 1.5;
+        }
+        
+        /* Services Section */
+        .services {
+            position: relative;
+            padding: 6rem 2rem;
+            background: var(--navy);
+        }
+        
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(192, 192, 192, 0.03) 0%, transparent 100%);
+            clip-path: polygon(0 0, 100% 15%, 100% 100%, 0 85%);
+        }
+        
+        .services-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .services h2 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--chrome-light);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+        }
+        
+        .service-card {
+            background: linear-gradient(135deg, rgba(0, 35, 102, 0.6) 0%, rgba(0, 26, 77, 0.8) 100%);
+            padding: 2.5rem;
+            border-left: 4px solid var(--gold-accent);
+            clip-path: polygon(0 0, 100% 5%, 100% 100%, 0 95%);
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateX(10px);
+            border-left-width: 8px;
+        }
+        
+        .service-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold-accent);
+        }
+        
+        .service-list {
+            list-style: none;
+        }
+        
+        .service-list li {
+            padding: 0.75rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--chrome-light);
+            font-size: 1.05rem;
+        }
+        
+        .service-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--silver);
+        }
+        
+        /* Service Area */
+        .service-area {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #001a4d 0%, var(--navy) 100%);
+            clip-path: polygon(0 0, 100% 5%, 100% 100%, 0 95%);
+            margin: -3rem 0;
+        }
+        
+        .service-area-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .service-area h2 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--chrome-light) 0%, var(--gold-accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .service-area p {
+            font-size: 1.3rem;
+            color: var(--chrome-light);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+        
+        .cities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .city-badge {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, rgba(192, 192, 192, 0.1) 0%, rgba(192, 192, 192, 0.05) 100%);
+            border: 1px solid rgba(192, 192, 192, 0.3);
+            clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+            color: var(--chrome-light);
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+        }
+        
+        .city-badge:hover {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.1) 100%);
+            border-color: var(--gold-accent);
+            transform: translateY(-3px);
+        }
+        
+        /* Final CTA */
+        .final-cta {
+            padding: 8rem 2rem;
+            background: var(--navy);
+            text-align: center;
+            position: relative;
+        }
+        
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, var(--gold-accent) 50%, transparent 100%);
+        }
+        
+        .final-cta h2 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 1.5rem;
+            color: var(--chrome-light);
+        }
+        
+        .final-cta p {
+            font-size: 1.4rem;
+            color: var(--silver);
+            margin-bottom: 3rem;
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #001133 0%, #000000 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 2px solid var(--silver);
+        }
+        
+        .footer img {
+            height: 80px;
+            opacity: 0.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer p {
+            color: var(--silver);
+            font-size: 0.95rem;
+            margin: 0.5rem 0;
+        }
+        
+        /* Sticky Mobile CTA */
+        .mobile-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(0, 35, 102, 0.98) 0%, rgba(0, 26, 77, 0.98) 100%);
+            backdrop-filter: blur(10px);
+            border-top: 2px solid var(--gold-accent);
+            display: none;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .hero-image {
+                order: -1;
+            }
+            
+            .trust-line {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .blob-button-text {
+                font-size: 1.2rem;
+            }
+            
+            .mobile-cta {
+                display: block;
+            }
+            
+            .header-cta {
+                display: none;
+            }
+        }
+        
+        /* Password Modal */
+        .password-modal {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, var(--navy) 0%, #001a4d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 2rem;
+        }
+        
+        .password-content {
+            background: linear-gradient(135deg, rgba(0, 35, 102, 0.95) 0%, rgba(0, 26, 77, 0.95) 100%);
+            padding: 3rem;
+            border: 2px solid var(--silver);
+            clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        .password-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--gold-accent);
+            text-align: center;
+        }
+        
+        .password-content p {
+            text-align: center;
+            color: var(--chrome-light);
+            margin-bottom: 2rem;
+        }
+        
+        .password-content input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(192, 192, 192, 0.1);
+            border: 1px solid var(--silver);
+            color: var(--white);
+            font-size: 1.1rem;
+            font-family: 'Crimson Pro', serif;
+            margin-bottom: 1.5rem;
+        }
+        
+        .password-content input:focus {
+            outline: none;
+            border-color: var(--gold-accent);
+        }
+        
+        .password-content button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--gold-accent) 0%, #b8941f 100%);
+            border: none;
+            color: var(--navy);
+            font-size: 1.2rem;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        
+        .password-content button:hover {
+            transform: scale(1.02);
+        }
+        
+        .password-hint {
+            text-align: center;
+            color: var(--silver);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        
+        // Custom Blob Button Component
+        const BlobButton = ({ onClick, children, size = 'large' }) => {
+            const width = size === 'large' ? 300 : 220;
+            const height = size === 'large' ? 100 : 70;
+            
+            return (
+                <button className="blob-button" onClick={onClick}>
+                    <svg width={width} height={height} viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style={{stopColor: '#e8e8e8', stopOpacity: 1}} />
+                                <stop offset="25%" style={{stopColor: '#f5f5f5', stopOpacity: 1}} />
+                                <stop offset="50%" style={{stopColor: '#c0c0c0', stopOpacity: 1}} />
+                                <stop offset="75%" style={{stopColor: '#d4d4d4', stopOpacity: 1}} />
+                                <stop offset="100%" style={{stopColor: '#e8e8e8', stopOpacity: 1}} />
+                            </linearGradient>
+                        </defs>
+                        <path
+                            d="M 50 10 Q 70 5, 100 8 T 200 12 Q 250 15, 280 30 Q 295 50, 285 70 Q 270 85, 240 92 T 100 95 Q 50 92, 25 70 Q 5 50, 15 30 Q 30 15, 50 10 Z"
+                            fill="url(#metalGrad)"
+                        />
+                    </svg>
+                    <span className="blob-button-text">{children}</span>
+                </button>
+            );
+        };
+        
+        function App() {
+            const [showPassword, setShowPassword] = useState(true);
+            const [password, setPassword] = useState('');
+            const [isAuthenticated, setIsAuthenticated] = useState(false);
+            
+            useEffect(() => {
+                const auth = sessionStorage.getItem('auth');
+                if (auth === 'true') {
+                    setIsAuthenticated(true);
+                    setShowPassword(false);
+                }
+            }, []);
+            
+            const handlePasswordSubmit = (e) => {
+                e.preventDefault();
+                if (password === 'excel2024') {
+                    sessionStorage.setItem('auth', 'true');
+                    setIsAuthenticated(true);
+                    setShowPassword(false);
+                    trackEvent('password_access', 'Authentication', 'Success');
+                } else {
+                    alert('Incorrect password. Demo password: excel2024');
+                }
+            };
+            
+            const handleCallClick = (location) => {
+                trackEvent('click_to_call', 'CTA', location);
+            };
+            
+            const trackEvent = (action, category, label) => {
+                if (window.gtag) {
+                    gtag('event', action, {
+                        'event_category': category,
+                        'event_label': label
+                    });
+                }
+            };
+            
+            if (showPassword && !isAuthenticated) {
+                return (
+                    <div className="password-modal">
+                        <div className="password-content">
+                            <h1>Client Preview</h1>
+                            <p>Enter password to view premium demo</p>
+                            <form onSubmit={handlePasswordSubmit}>
+                                <input
+                                    type="password"
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    placeholder="Enter password"
+                                />
+                                <button type="submit">Access Demo</button>
+                            </form>
+                            <p className="password-hint">Demo password: excel2024</p>
+                        </div>
+                    </div>
+                );
+            }
+            
+            return (
+                <>
+                    {/* Header */}
+                    <header className="header">
+                        <div className="header-content">
+                            <div className="logo-section">
+                                <img src="logo.png" alt="Excel Master Plumbing" />
+                                <div className="logo-text">
+                                    <h1>Excel Master Plumbing</h1>
+                                    <p>God Family Country</p>
+                                </div>
+                            </div>
+                            <div className="header-cta">
+                                <BlobButton 
+                                    onClick={() => {
+                                        handleCallClick('header');
+                                        window.location.href = 'tel:+1-214-555-0100';
+                                    }}
+                                    size="small"
+                                >
+                                    📞 Call Now
+                                </BlobButton>
+                            </div>
+                        </div>
+                    </header>
+                    
+                    {/* Hero Section */}
+                    <section className="hero">
+                        <div className="hero-content">
+                            <div className="hero-text">
+                                <h2>
+                                    Master Plumbing
+                                    <span className="accent">Excellence Since 2009</span>
+                                </h2>
+                                <p>
+                                    Family-owned craftsmen serving the Dallas-Fort Worth area with 
+                                    integrity, precision, and unmatched expertise.
+                                </p>
+                                <div className="trust-line">
+                                    <span className="trust-item">Family Owned</span>
+                                    <span className="trust-item">15 Years Excellence</span>
+                                    <span className="trust-item">Upfront Pricing</span>
+                                </div>
+                                <BlobButton 
+                                    onClick={() => {
+                                        handleCallClick('hero');
+                                        window.location.href = 'tel:+1-214-555-0100';
+                                    }}
+                                >
+                                    📞 (214) 555-0100
+                                </BlobButton>
+                            </div>
+                            <div className="hero-image">
+                                <img 
+                                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%23002366' width='800' height='600'/%3E%3Cg opacity='0.3'%3E%3Cpath fill='%23c0c0c0' d='M400,100 L450,150 L450,250 L400,300 L350,250 L350,150 Z'/%3E%3Ccircle fill='%23d4af37' cx='400' cy='400' r='50'/%3E%3C/g%3E%3C/svg%3E" 
+                                    alt="Professional Plumbing Tools"
+                                />
+                            </div>
+                        </div>
+                    </section>
+                    
+                    {/* Value Grid */}
+                    <section className="value-grid">
+                        <div className="value-grid-content">
+                            <h2>Why Choose Excellence</h2>
+                            <div className="value-cards">
+                                <div className="value-card">
+                                    <div className="value-icon">🏛️</div>
+                                    <h3>Family Owned</h3>
+                                    <p>Legacy & Integrity - Built on family values and community trust for over 15 years.</p>
+                                </div>
+                                <div className="value-card">
+                                    <div className="value-icon">🏆</div>
+                                    <h3>15 Years in Business</h3>
+                                    <p>A Proven Track Record - Thousands of satisfied customers across the DFW metroplex.</p>
+                                </div>
+                                <div className="value-card">
+                                    <div className="value-icon">👷‍♀️</div>
+                                    <h3>Over 25% Women Employed</h3>
+                                    <p>Industry Leaders in Diversity - Breaking barriers and building stronger teams.</p>
+                                </div>
+                                <div className="value-card">
+                                    <div className="value-icon">💎</div>
+                                    <h3>Upfront Pricing</h3>
+                                    <p>No Hidden Fees - Transparent, honest pricing you can trust before we begin.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    {/* Services */}
+                    <section className="services">
+                        <div className="services-content">
+                            <h2>Master Plumbing Services</h2>
+                            <div className="services-grid">
+                                <div className="service-card">
+                                    <h3>🏠 Residential Excellence</h3>
+                                    <ul className="service-list">
+                                        <li>Leak Detection & Repair</li>
+                                        <li>Water Heater Installation & Service</li>
+                                        <li>Drain Cleaning & Maintenance</li>
+                                        <li>Fixture Installation & Upgrades</li>
+                                        <li>Repiping & Renovations</li>
+                                        <li>Water Line Repairs</li>
+                                    </ul>
+                                </div>
+                                <div className="service-card">
+                                    <h3>🏢 Commercial Solutions</h3>
+                                    <ul className="service-list">
+                                        <li>Commercial Plumbing Systems</li>
+                                        <li>Backflow Prevention & Testing</li>
+                                        <li>Restaurant & Kitchen Plumbing</li>
+                                        <li>Office Building Maintenance</li>
+                                        <li>Industrial Plumbing Solutions</li>
+                                        <li>Preventive Maintenance Programs</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    {/* Service Area */}
+                    <section className="service-area">
+                        <div className="service-area-content">
+                            <h2>Proudly Serving the DFW Area</h2>
+                            <p>
+                                From residential repairs to commercial installations, Excel Master Plumbing 
+                                brings decades of expertise to every community across Dallas-Fort Worth.
+                            </p>
+                            <div className="cities">
+                                <span className="city-badge">Dallas</span>
+                                <span className="city-badge">Fort Worth</span>
+                                <span className="city-badge">Arlington</span>
+                                <span className="city-badge">Irving</span>
+                                <span className="city-badge">Plano</span>
+                                <span className="city-badge">Frisco</span>
+                                <span className="city-badge">McKinney</span>
+                                <span className="city-badge">Denton</span>
+                                <span className="city-badge">Carrollton</span>
+                                <span className="city-badge">Richardson</span>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    {/* Final CTA */}
+                    <section className="final-cta">
+                        <h2>Ready for Master-Level Service?</h2>
+                        <p>Experience the Excel difference - where craftsmanship meets reliability.</p>
+                        <BlobButton 
+                            onClick={() => {
+                                handleCallClick('final_cta');
+                                window.location.href = 'tel:+1-214-555-0100';
+                            }}
+                        >
+                            📞 Call (214) 555-0100
+                        </BlobButton>
+                    </section>
+                    
+                    {/* Footer */}
+                    <footer className="footer">
+                        <img src="logo.png" alt="Excel Master Plumbing" />
+                        <p>Excel Master Plumbing - Family Owned & Operated</p>
+                        <p>Serving the Dallas-Fort Worth Metroplex</p>
+                        <p style={{fontSize: '0.85rem', marginTop: '1.5rem', opacity: 0.7}}>
+                            Licensed • Insured • Bonded<br />
+                            © 2024 Excel Master Plumbing. All rights reserved.
+                        </p>
+                    </footer>
+                    
+                    {/* Mobile Sticky CTA */}
+                    <div className="mobile-cta">
+                        <BlobButton 
+                            onClick={() => {
+                                handleCallClick('mobile_sticky');
+                                window.location.href = 'tel:+1-214-555-0100';
+                            }}
+                        >
+                            📞 Call Now
+                        </BlobButton>
+                    </div>
+                </>
+            );
+        }
+        
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
